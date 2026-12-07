@@ -24,7 +24,7 @@ android {
     namespace = "com.example.dynamicfeature.ondemand"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
 

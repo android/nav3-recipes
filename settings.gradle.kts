@@ -41,9 +41,9 @@ dependencyResolutionManagement {
         // See androidx.dev for full instructions.
         // Reset uri back to "https://androidx.dev/snapshots/builds/<build_id>/artifacts/repository"
         // and comment out when no longer using snapshot artifacts.
-        maven {
-            url = uri("https://androidx.dev/snapshots/builds/16891092/artifacts/repository")
-        }
+        /*maven {
+            url = uri("https://androidx.dev/snapshots/builds/<build_id>/artifacts/repository")
+        }*/
     }
 }
 
