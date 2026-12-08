@@ -18,10 +18,16 @@ package com.example.nav3recipes.navscenedecorator
 
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.SharedTransitionScope.DeferredTransitionBehavior
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,44 +47,76 @@ data class ResponsiveNavigationScene<T : Any>(
     private val windowSizeClass: WindowSizeClass,
     private val navBarContent: @Composable (() -> Unit),
     private val navRailContent: @Composable (() -> Unit),
+    private val navBarSizeCache: NavSlotSizeCache = NavSlotSizeCache(),
+    private val navRailSizeCache: NavSlotSizeCache = NavSlotSizeCache(),
 ) : Scene<T> by scene {
     override val key = scene::class to scene.key
 
     override val content = @Composable {
         val animatedContentScope = LocalNavAnimatedContentScope.current
-        val isMovableContentCaller =
-            animatedContentScope.transition.targetState == EnterExitState.Visible
+        val effectiveTargetState =
+            animatedContentScope.transition.pendingTargetState
+                ?: animatedContentScope.transition.targetState
+        val isMovableContentCaller = effectiveTargetState == EnterExitState.Visible
 
         with(sharedTransitionScope) {
+            val sharedContentConfig =
+                SharedContentConfig(deferredTransitionBehavior = DeferredTransitionBehavior.Static)
             if (windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)) {
                 Row(Modifier.fillMaxSize()) {
                     Box(
                         modifier = Modifier
-                            .cacheSize(!isMovableContentCaller)
+                            .cacheSize(
+                                useCachedSize = !isMovableContentCaller,
+                                sizeCache = navRailSizeCache,
+                            )
                             .sharedElement(
-                                rememberSharedContentState("nav-rail"),
-                                animatedContentScope
+                                sharedContentState = rememberSharedContentState(
+                                    key = "nav-rail",
+                                    config = sharedContentConfig,
+                                ),
+                                animatedVisibilityScope = animatedContentScope,
+                                zIndexInOverlay = 1f,
                             )
                     ) {
                         if (isMovableContentCaller) {
                             navRailContent()
                         }
                     }
-                    Box(modifier = Modifier.weight(1f)) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .consumeWindowInsets(
+                                WindowInsets.safeDrawing.only(WindowInsetsSides.Start)
+                            )
+                    ) {
                         scene.content()
                     }
                 }
             } else {
                 Column(Modifier.fillMaxSize()) {
-                    Box(modifier = Modifier.weight(1f)) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .consumeWindowInsets(
+                                WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
+                            )
+                    ) {
                         scene.content()
                     }
                     Box(
                         modifier = Modifier
-                            .cacheSize(!isMovableContentCaller)
+                            .cacheSize(
+                                useCachedSize = !isMovableContentCaller,
+                                sizeCache = navBarSizeCache,
+                            )
                             .sharedElement(
-                                rememberSharedContentState("nav-bar"),
-                                animatedContentScope
+                                sharedContentState = rememberSharedContentState(
+                                    key = "nav-bar",
+                                    config = sharedContentConfig,
+                                ),
+                                animatedVisibilityScope = animatedContentScope,
+                                zIndexInOverlay = 1f,
                             )
                     ) {
                         if (isMovableContentCaller) {
@@ -103,13 +141,17 @@ fun <T : Any> rememberResponsiveNavigationSceneDecoratorStrategy(
 
     val movableNavBar = remember { movableContentOf { currentNavBar() } }
     val movableNavRail = remember { movableContentOf { currentNavRail() } }
+    val navBarSizeCache = remember { NavSlotSizeCache() }
+    val navRailSizeCache = remember { NavSlotSizeCache() }
 
     return remember(windowSizeClass, sharedTransitionScope) {
         ResponsiveNavigationSceneDecoratorStrategy(
-            windowSizeClass,
-            sharedTransitionScope,
-            movableNavBar,
-            movableNavRail
+            windowSizeClass = windowSizeClass,
+            sharedTransitionScope = sharedTransitionScope,
+            navBarContent = movableNavBar,
+            navRailContent = movableNavRail,
+            navBarSizeCache = navBarSizeCache,
+            navRailSizeCache = navRailSizeCache,
         )
     }
 }
@@ -119,16 +161,19 @@ class ResponsiveNavigationSceneDecoratorStrategy<T : Any>(
     private val sharedTransitionScope: SharedTransitionScope,
     private val navBarContent: @Composable () -> Unit,
     private val navRailContent: @Composable () -> Unit,
+    private val navBarSizeCache: NavSlotSizeCache = NavSlotSizeCache(),
+    private val navRailSizeCache: NavSlotSizeCache = NavSlotSizeCache(),
 ) : SceneDecoratorStrategy<T> {
 
     override fun SceneDecoratorStrategyScope<T>.decorateScene(scene: Scene<T>): Scene<T> {
         return ResponsiveNavigationScene(
-            scene,
-            sharedTransitionScope,
-            windowSizeClass,
-            navBarContent,
-            navRailContent
+            scene = scene,
+            sharedTransitionScope = sharedTransitionScope,
+            windowSizeClass = windowSizeClass,
+            navBarContent = navBarContent,
+            navRailContent = navRailContent,
+            navBarSizeCache = navBarSizeCache,
+            navRailSizeCache = navRailSizeCache,
         )
     }
-
 }
