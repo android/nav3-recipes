@@ -48,8 +48,8 @@ class NavSlotSizeCache {
  * slot when its `movableContentOf` content is temporarily moved to another scene.
  *
  * @param useCachedSize If true, the modifier measures using the cached size from [sizeCache] (if
- *   non-zero) instead of the child's intrinsic constraints. If false, it measures normally and
- *   updates [sizeCache] during the lookahead pass.
+ *   non-zero) instead of the incoming constraints. If false, it measures normally and updates
+ *   [sizeCache] during the lookahead pass.
  * @param sizeCache Strategy-scoped cache storing the last lookahead dimensions of the slot.
  */
 fun Modifier.cacheSize(

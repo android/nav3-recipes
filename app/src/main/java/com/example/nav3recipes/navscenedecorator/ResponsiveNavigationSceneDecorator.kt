@@ -25,9 +25,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,8 +49,8 @@ data class ResponsiveNavigationScene<T : Any>(
     private val windowSizeClass: WindowSizeClass,
     private val navBarContent: @Composable (() -> Unit),
     private val navRailContent: @Composable (() -> Unit),
-    private val navBarSizeCache: NavSlotSizeCache = NavSlotSizeCache(),
-    private val navRailSizeCache: NavSlotSizeCache = NavSlotSizeCache(),
+    private val navBarSizeCache: NavSlotSizeCache,
+    private val navRailSizeCache: NavSlotSizeCache,
 ) : Scene<T> by scene {
     override val key = scene::class to scene.key
 
@@ -60,8 +62,10 @@ data class ResponsiveNavigationScene<T : Any>(
         val isMovableContentCaller = effectiveTargetState == EnterExitState.Visible
 
         with(sharedTransitionScope) {
-            val sharedContentConfig =
+            val sharedContentConfig = remember(sharedTransitionScope) {
                 SharedContentConfig(deferredTransitionBehavior = DeferredTransitionBehavior.Static)
+            }
+            val chromeWindowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
             if (windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)) {
                 Row(Modifier.fillMaxSize()) {
                     Box(
@@ -87,7 +91,7 @@ data class ResponsiveNavigationScene<T : Any>(
                         modifier = Modifier
                             .weight(1f)
                             .consumeWindowInsets(
-                                WindowInsets.safeDrawing.only(WindowInsetsSides.Start)
+                                chromeWindowInsets.only(WindowInsetsSides.Start)
                             )
                     ) {
                         scene.content()
@@ -99,7 +103,7 @@ data class ResponsiveNavigationScene<T : Any>(
                         modifier = Modifier
                             .weight(1f)
                             .consumeWindowInsets(
-                                WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
+                                chromeWindowInsets.only(WindowInsetsSides.Bottom)
                             )
                     ) {
                         scene.content()
@@ -161,8 +165,8 @@ class ResponsiveNavigationSceneDecoratorStrategy<T : Any>(
     private val sharedTransitionScope: SharedTransitionScope,
     private val navBarContent: @Composable () -> Unit,
     private val navRailContent: @Composable () -> Unit,
-    private val navBarSizeCache: NavSlotSizeCache = NavSlotSizeCache(),
-    private val navRailSizeCache: NavSlotSizeCache = NavSlotSizeCache(),
+    private val navBarSizeCache: NavSlotSizeCache,
+    private val navRailSizeCache: NavSlotSizeCache,
 ) : SceneDecoratorStrategy<T> {
 
     override fun SceneDecoratorStrategyScope<T>.decorateScene(scene: Scene<T>): Scene<T> {
