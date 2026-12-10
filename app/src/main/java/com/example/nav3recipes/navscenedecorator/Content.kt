@@ -20,14 +20,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.MutableWindowInsets
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.onConsumedWindowInsetsChanged
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -49,7 +50,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -90,6 +90,7 @@ data object RouteC1 : NavKey
 
 const val ITEM_COUNT = 20
 
+@OptIn(ExperimentalLayoutApi::class)
 fun EntryProviderScope<NavKey>.featureASection(
     onSubRouteClick: (Int) -> Unit,
 ) {
@@ -97,12 +98,15 @@ fun EntryProviderScope<NavKey>.featureASection(
         metadata = ListDetailScene.listPane()
     ) {
         Surface(modifier = Modifier.fillMaxHeight()) {
-            var contentPadding by remember { mutableStateOf(PaddingValues()) }
+            val safeDrawing = WindowInsets.safeDrawing
+            val remainingInsets = remember { MutableWindowInsets() }
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .onWindowInsetsOverlapChanged(WindowInsets.safeDrawing) { contentPadding = it },
-                contentPadding = contentPadding
+                    .onConsumedWindowInsetsChanged { consumed ->
+                        remainingInsets.insets = safeDrawing.exclude(consumed)
+                    },
+                contentPadding = remainingInsets.asPaddingValues()
             ) {
                 items(List(ITEM_COUNT) { it + 1 }) { id ->
                     ListItem(
@@ -219,7 +223,7 @@ fun NavBar(navBarItems: List<NavBarItem>, navigator: Navigator) {
 
 @Composable
 fun NavBar(navBarItems: List<NavBarItem>, topLevelRoute: NavKey, onNavItemClick: (NavKey) -> Unit) {
-    NavigationBar(Modifier.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
+    NavigationBar {
         navBarItems.forEach { item ->
             NavigationBarItem(
                 selected = item.navKey == topLevelRoute,
