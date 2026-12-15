@@ -74,6 +74,7 @@ import com.example.nav3recipes.results.event.ResultEventActivity
 import com.example.nav3recipes.results.serializable.ResultSerializableActivity
 import com.example.nav3recipes.results.state.ResultStateActivity
 import com.example.nav3recipes.retain.RetainActivity
+import com.example.nav3recipes.scenestate.SceneStateActivity
 import com.example.nav3recipes.scenes.listdetail.ListDetailActivity
 import com.example.nav3recipes.scenes.twopane.TwoPaneActivity
 import com.example.nav3recipes.sharedviewmodel.SharedViewModelActivity
@@ -121,6 +122,7 @@ private val recipes = listOf(
     Recipe("Shared ViewModel", SharedViewModelActivity::class.java),
     Recipe("Retain", RetainActivity::class.java),
     Recipe("Lifecycle Owner", LifecycleOwnerActivity::class.java),
+    Recipe("Scene state and custom back button", SceneStateActivity::class.java),
 
     Heading("Architecture"),
     Recipe("Hilt - Modular Navigation", HiltDeepLinkActivity::class.java),
