@@ -7,11 +7,11 @@ managing a synthetic backStack and Task stacks.
 This recipe simulates a real-world scenario where "App A" deep links
 into "App B".
 
-"App A" is simulated by the module [syntheticbackstack](/app/src/main/java/com/example/nav3recipes/deeplink/handlerequests/syntheticbackstack), which
+"App A" is simulated by the module [syntheticbackstack](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/deeplink/handlerequests/syntheticbackstack), which
 contains the `SyntheticBackStackDeepLinkActivity` that allows you to create a deeplink intent and
 trigger that in either the existing Task, or in a new Task.
 
-"App B" is simulated by the module [syntheticbackstackapp](/syntheticbackstackapp/src/main/java/com/example/nav3recipes/deeplink/syntheticbackstack), which contains
+"App B" is simulated by the module [syntheticbackstackapp](https://github.com/android/nav3-recipes/tree/main/syntheticbackstackapp/src/main/java/com/example/nav3recipes/deeplink/syntheticbackstack), which contains
 the `SyntheticBackStackAppActivity` that you deeplink into. That module shows you how to build a synthetic backStack
 and how to manage the Task stack properly in order to support both Back and Up buttons.
 
@@ -22,7 +22,7 @@ the `"www.nav3deeplink.com"` link.
 On the recipe's landing page, choose the filters and click the button to deep link. It should bring you to the Activity of `syntheticbackstackapp`.
 
 # How it Works
-The recipe follows the deep link guideline summarized [here](/docs/deeplink-guide.md#summary).
+The recipe follows the deep link guideline summarized [here](https://github.com/android/nav3-recipes/blob/main/docs/deeplink-guide.md#summary).
 
 To see behavior of `Existing Task`:
 1. Open deep link using current task
@@ -42,8 +42,8 @@ To see behavior of `New Task`:
 
 # Core implementation
 The core helper functions for navigateUp and building synthetic backStack can be
-found [here](/syntheticbackstackapp/src/main/java/com/example/nav3recipes/deeplink/syntheticbackstack/util)
+found [here](https://github.com/android/nav3-recipes/tree/main/syntheticbackstackapp/src/main/java/com/example/nav3recipes/deeplink/syntheticbackstack/util)
 
 # Further Read
-Check out the [deep link guide](/docs/deeplink-guide.md) for a 
+Check out the [deep link guide](https://github.com/android/nav3-recipes/blob/main/docs/deeplink-guide.md) for a 
 comprehensive guide on Deep linking principles and how to apply them in Navigation 3.
