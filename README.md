@@ -12,6 +12,15 @@ Recipes on the `main` branch use the **latest** (which may be an alpha or snapsh
 ## Recipes
 These are the recipes and what they demonstrate.
 
+### NavDisplay overloads
+Each `NavDisplay` overload hoists one more layer of state out of `NavDisplay`. Start with the first.
+
+| You pass | Use it when | Recipe |
+|---|---|---|
+| `backStack` + `entryProvider` | Default for a single back stack with shared decorators and standard back handling. | [Basic](app/src/main/java/com/example/nav3recipes/basic) |
+| `entries` + `onBack` | Multiple or concatenated back stacks, each with its own decorator state via `rememberDecoratedNavEntries`. | [Multiple back stacks](app/src/main/java/com/example/nav3recipes/multiplestacks) |
+| `sceneState` + `navigationEventState` | UI outside `NavDisplay` needs the current scene or gesture state (for example, a scene-aware custom back button). | [Scene state](app/src/main/java/com/example/nav3recipes/scenestate) |
+
 ### Basic API usage
 - **[Basic](app/src/main/java/com/example/nav3recipes/basic)**: Shows most basic API usage.
 - **[Saveable back stack](app/src/main/java/com/example/nav3recipes/basicsaveable)**: As above, with a persistent back stack.

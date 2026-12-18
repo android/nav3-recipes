@@ -162,6 +162,10 @@
             android:exported="true"
             android:theme="@style/Theme.Nav3Recipes"/>
         <activity
+            android:name=".scenestate.SceneStateActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Nav3Recipes"/>
+        <activity
             android:name=".deeplink.handlerequests.staticuri.StaticUriDeepLinkActivity"
             android:exported="true"
             android:theme="@style/Theme.Nav3Recipes">
