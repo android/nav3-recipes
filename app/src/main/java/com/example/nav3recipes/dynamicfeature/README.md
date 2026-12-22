@@ -14,7 +14,7 @@ This example defines screens across three modules with different delivery modes:
 
 `rememberDynamicFeatureNavEntryDecorator` creates a `NavEntryDecorator` that drives module installation through `SplitInstallManager` and swaps in the module's destination once installation completes.
 
-Pass it to `NavDisplay` in `entryDecorators` (alongside `rememberSaveableStateHolderNavEntryDecorator()`) and build your `entryProvider` with `dynamicFeatureDecorator.entryProvider`, registering dynamic modules via `dynamicFeatureModule`. See [`DynamicFeatureActivity.kt`](DynamicFeatureActivity.kt) for the full setup.
+Pass it to `NavDisplay` in `entryDecorators` (alongside `rememberSaveableStateHolderNavEntryDecorator()`) and build your `entryProvider` with `dynamicFeatureDecorator.entryProvider`, registering dynamic modules via `dynamicFeatureModule`. See [`DynamicFeatureActivity.kt`](https://github.com/android/nav3-recipes/blob/main/app/src/main/java/com/example/nav3recipes/dynamicfeature/DynamicFeatureActivity.kt) for the full setup.
 
 Navigating to a dynamic module works the same as any other screen: add its initial key (`InstallTimeHome` or `OnDemandHome`) to the back stack. If the module is not yet installed, `DynamicFeatureNavEntryDecorator` starts installation, renders `loadingContent` (or `defaultLoadingContent`), runs `SplitCompat.install`, and transitions to the module's real entry once installed. If the entry leaves the back stack before installation finishes, the active install session is canceled automatically.
 
