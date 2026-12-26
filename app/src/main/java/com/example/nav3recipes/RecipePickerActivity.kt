@@ -65,6 +65,7 @@ import com.example.nav3recipes.material.listdetail.MaterialListDetailActivity
 import com.example.nav3recipes.material.supportingpane.MaterialSupportingPaneActivity
 import com.example.nav3recipes.modular.hilt.HiltDeepLinkActivity
 import com.example.nav3recipes.modular.koin.KoinDeepLinkActivity
+import com.example.nav3recipes.modularmultiplestacks.CustomModularMultipleStacksActivity
 import com.example.nav3recipes.multiplestacks.MultipleStacksActivity
 import com.example.nav3recipes.navscenedecorator.ResponsiveNavigationSceneDecoratorActivity
 import com.example.nav3recipes.passingarguments.viewmodels.basic.BasicViewModelsActivity
@@ -125,6 +126,10 @@ private val recipes = listOf(
     Heading("Architecture"),
     Recipe("Hilt - Modular Navigation", HiltDeepLinkActivity::class.java),
     Recipe("Koin - Modular Navigation", KoinDeepLinkActivity::class.java),
+    Recipe(
+        "Hilt - Modular multiple stacks with shared ViewModel",
+        CustomModularMultipleStacksActivity::class.java
+    ),
     Recipe("Dynamic Feature Module Navigation", DynamicFeatureActivity::class.java),
 
     Heading("Passing navigation arguments using ViewModels"),

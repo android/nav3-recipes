@@ -64,6 +64,7 @@ Note: If you find a bug or have a feature request for Material3 Adaptive Scenes 
 - **[Hilt - Modularized navigation code](app/src/main/java/com/example/nav3recipes/modular/hilt)**: Demonstrates how to decouple navigation code into separate modules (uses Dagger/Hilt for DI).
 - **[Koin - Modularized navigation code](app/src/main/java/com/example/nav3recipes/modular/koin)**: Demonstrates how to decouple navigation code into separate modules (uses Koin for DI).
 - **[Metro - Modularized navigation code](metroapp/src/main/java/com/example/nav3recipes/modular/metro)**: Demonstrates how to decouple navigation code into separate modules (uses Metro for DI).
+- **[Hilt - Modularized multiple back stacks with a shared ViewModel](app/src/main/java/com/example/nav3recipes/modularmultiplestacks)**: Combines modularized navigation code, a navigation bar with one back stack per tab, a `ViewModel` scoped to one feature's entries, and dialog and bottom sheet scenes, with features split into `api`/`impl` packages.
 - **[Dynamic feature navigation](app/src/main/java/com/example/nav3recipes/dynamicfeature)**: Demonstrates how to integrate navigation code with Dynamic Feature Module.
 
 ### Working with ViewModels
