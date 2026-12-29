@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -49,16 +48,23 @@ import com.example.nav3recipes.basicsaveable.BasicSaveableActivity
 import com.example.nav3recipes.bottomsheet.BottomSheetActivity
 import com.example.nav3recipes.commonui.CommonUiActivity
 import com.example.nav3recipes.conditional.ConditionalActivity
-import com.example.nav3recipes.deeplink.advanced.AdvancedCreateDeepLinkActivity
-import com.example.nav3recipes.deeplink.basic.CreateDeepLinkActivity
+import com.example.nav3recipes.conditionaltransitions.ConditionalTransitionsActivity
+import com.example.nav3recipes.deeplink.handlerequests.syntheticbackstack.SyntheticBackStackDeepLinkActivity
+import com.example.nav3recipes.deeplink.handlerequests.uriarguments.UriWithArgumentsDeepLinkActivity
+import com.example.nav3recipes.deeplink.handlerequests.staticuri.StaticUriDeepLinkActivity
+import com.example.nav3recipes.deeplink.usecases.deeplinkkey.DeepLinkKeyActivity
+import com.example.nav3recipes.deeplink.usecases.matcher.CustomDeepLinkMatcherActivity
+import com.example.nav3recipes.deeplink.usecases.serializer.DeepLinkSerializerActivity
+import com.example.nav3recipes.deeplink.usecases.filter.CompositeFilterDeepLinkActivity
 import com.example.nav3recipes.dialog.DialogActivity
 import com.example.nav3recipes.dialogscenedecorator.DialogSceneDecoratorActivity
 import com.example.nav3recipes.dynamicfeature.DynamicFeatureActivity
 import com.example.nav3recipes.interop.InteropActivity
+import com.example.nav3recipes.lifecycleowner.LifecycleOwnerActivity
 import com.example.nav3recipes.material.listdetail.MaterialListDetailActivity
 import com.example.nav3recipes.material.supportingpane.MaterialSupportingPaneActivity
-import com.example.nav3recipes.modular.hilt.HiltModularActivity
-import com.example.nav3recipes.modular.koin.KoinModularActivity
+import com.example.nav3recipes.modular.hilt.HiltDeepLinkActivity
+import com.example.nav3recipes.modular.koin.KoinDeepLinkActivity
 import com.example.nav3recipes.multiplestacks.MultipleStacksActivity
 import com.example.nav3recipes.navscenedecorator.ResponsiveNavigationSceneDecoratorActivity
 import com.example.nav3recipes.passingarguments.viewmodels.basic.BasicViewModelsActivity
@@ -106,6 +112,7 @@ private val recipes = listOf(
 
     Heading("Animations"),
     Recipe("NavDisplay and NavEntry animations", AnimatedActivity::class.java),
+    Recipe("Conditional transition animations", ConditionalTransitionsActivity::class.java),
 
     Heading("Common use cases"),
     Recipe("Common UI", CommonUiActivity::class.java),
@@ -113,10 +120,11 @@ private val recipes = listOf(
     Recipe("Conditional navigation", ConditionalActivity::class.java),
     Recipe("Shared ViewModel", SharedViewModelActivity::class.java),
     Recipe("Retain", RetainActivity::class.java),
+    Recipe("Lifecycle Owner", LifecycleOwnerActivity::class.java),
 
     Heading("Architecture"),
-    Recipe("Hilt - Modular Navigation", HiltModularActivity::class.java),
-    Recipe("Koin - Modular Navigation", KoinModularActivity::class.java),
+    Recipe("Hilt - Modular Navigation", HiltDeepLinkActivity::class.java),
+    Recipe("Koin - Modular Navigation", KoinDeepLinkActivity::class.java),
     Recipe("Dynamic Feature Module Navigation", DynamicFeatureActivity::class.java),
 
     Heading("Passing navigation arguments using ViewModels"),
@@ -130,15 +138,19 @@ private val recipes = listOf(
     Recipe("Return result as Serializable State", ResultSerializableActivity::class.java),
 
     Heading("Deeplink"),
-    Recipe("Parse Intent", CreateDeepLinkActivity::class.java),
-    Recipe("Synthetic BackStack", AdvancedCreateDeepLinkActivity::class.java),
+    Recipe("Static Uri", StaticUriDeepLinkActivity::class.java),
+    Recipe("Uri with Arguments", UriWithArgumentsDeepLinkActivity::class.java),
+    Recipe("Synthetic BackStack", SyntheticBackStackDeepLinkActivity::class.java),
+    Recipe("Custom DeepLinkMatcher", CustomDeepLinkMatcherActivity::class.java),
+    Recipe("Uri with Non-Primitive Arguments", DeepLinkSerializerActivity::class.java),
+    Recipe("Composite DeepLink Filters", CompositeFilterDeepLinkActivity::class.java),
+    Recipe("DeepLinkKey", DeepLinkKeyActivity::class.java),
 
     Heading("Interop"),
     Recipe("Fragment and View Interop", InteropActivity::class.java),
 )
 
 class RecipePickerActivity : ComponentActivity() {
-    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setEdgeToEdgeConfig()

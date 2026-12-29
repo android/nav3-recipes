@@ -21,7 +21,11 @@ plugins {
 
 android {
     namespace = "com.example.dynamicfeature.installtime"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         minSdk = 24
@@ -38,4 +42,5 @@ dependencies {
     implementation(project(":common"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.dynamic.features)
 }

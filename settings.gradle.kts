@@ -39,6 +39,8 @@ dependencyResolutionManagement {
         mavenCentral()
         // Uncomment and change the build ID if you need to use snapshot artifacts.
         // See androidx.dev for full instructions.
+        // Reset uri back to "https://androidx.dev/snapshots/builds/<build_id>/artifacts/repository"
+        // and comment out when no longer using snapshot artifacts.
         /*maven {
             url = uri("https://androidx.dev/snapshots/builds/<build_id>/artifacts/repository")
         }*/
@@ -47,7 +49,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "Nav3Recipes"
 include(":app")
-include(":advanceddeeplinkapp")
+include(":syntheticbackstackapp")
 include(":common")
 include(":dynamicfeature:installtime")
 include(":dynamicfeature:ondemand")
